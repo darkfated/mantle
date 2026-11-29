@@ -19,24 +19,10 @@ Ready-made VGUI components, popups, a theme system, fast rendering and much more
 
 ## ✨ About the library
 
-Mantle - a tool for your server. The library provides capabilities from UI components to functions for sending messages to players.
+A tool for your server. The library provides capabilities from UI components to functions for sending messages to players.
 
 > [!NOTE]
 > To view some things in the game, there is a console command `mantle_menu`.
-
----
-
-## 🧩 Features
-
-| Section | What's inside |
-| --- | --- |
-| **🎨 UI elements** | `MantleBtn`, `MantleFrame`, `MantlePanel`, `MantleEntry`, `MantleCheckBox`, `MantleComboBox`, `MantleSlideBox`, `MantleTabs`, `MantleTable`, `MantleScrollPanel`, `MantleCategory`, `MantleText` and others |
-| **🎉 Popups** | Player and model selector, color picker, context menu, radial menu, text boxes |
-| **⚙️ Render** | Fast graphical primitives via [modified RNDX](https://github.com/darkfated/mantle/tree/master/rndx) |
-| **🌫️ Effects** | Kawase Blur, acrylic material, shadows, blur and glow |
-| **🎨 Themes** | 11 built-in color schemes, smooth animations and server settings |
-| **🌐 Localization** | Built-in translation system: English, Russian and French |
-| **🧱 Architecture** | Modular structure: the core, configs and elements can be changed to suit your needs |
 
 ---
 
