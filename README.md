@@ -4,8 +4,6 @@
 
 **A UI and renderer library for Garry's Mod**
 
-Ready-made VGUI components, popups, a theme system, fast rendering and much more. Connect it to your project and use its features to the fullest.
-
 [![Workshop](https://img.shields.io/badge/Steam_Workshop-Subscribe-1b2838?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3126986993)
 [![Documentation](https://img.shields.io/badge/Documentation-Open-6C5CE7?style=for-the-badge&logo=readthedocs&logoColor=white)](https://darkfated.github.io/mantle/)
 [![Releases](https://img.shields.io/badge/Releases-Latest_release-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/darkfated/mantle/releases/latest)
@@ -61,7 +59,7 @@ More examples: [Button](https://darkfated.github.io/mantle/docs/ui/button), [Fra
 
 ## 🌫️ Modified RNDX
 
-RNDX draws primitives faster than the standard `draw`. It supports rounded corners, outlines, shadows, blur and materials. This is a fork of the original library with optimizations and additional effects.
+RNDX draws primitives faster than the standard draw library. This is a fork of the original project with optimizations and additional effects.
 
 ```lua
 hook.Add('HUDPaint', 'OutlineTest', function()
