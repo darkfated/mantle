@@ -15,7 +15,7 @@
 
 ---
 
-## ✨ About the library
+## About the library
 
 A tool for your server. The library provides capabilities from UI components to functions for sending messages to players.
 
@@ -24,7 +24,7 @@ A tool for your server. The library provides capabilities from UI components to 
 
 ---
 
-## 📚 Documentation
+## Documentation
 
 All components and code examples are collected in the [Documentation](https://darkfated.github.io/mantle/). It is recommended to check it out for convenience.
 
@@ -32,7 +32,7 @@ All components and code examples are collected in the [Documentation](https://da
 
 ---
 
-## 🚀 Quick start
+## Quick start
 
 An example of a window with a button:
 
@@ -57,7 +57,7 @@ More examples: [Button](https://darkfated.github.io/mantle/docs/ui/button), [Fra
 
 ---
 
-## 🌫️ Modified RNDX
+## Modified RNDX
 
 RNDX draws primitives faster than the standard draw library. This is a fork of the original project with optimizations and additional effects.
 
@@ -116,7 +116,7 @@ Learn more: [modified RNDX](https://darkfated.github.io/mantle/docs/rndx).
 
 ---
 
-## 🎨 Themes
+## Themes
 
 The library comes with ready-made themes: `dark`, `dark_mono`, `blue`, `red`, `green`, `purple`, `coffee`, `wine`, `violet`, `moss`, `coral`.
 
@@ -141,7 +141,7 @@ Learn more: [Themes](https://darkfated.github.io/mantle/docs/functions/themes), 
 
 ---
 
-## 🌐 Localization
+## Localization
 
 Mantle contains its own translation layer. Strings are stored in `lang.lua` next to the addon and read via `Mantle.lang.get`.
 
@@ -151,23 +151,23 @@ local text = Mantle.lang.get('mantle', 'theme_dark')
 
 ---
 
-## 📩 Installation
+## Installation
 
-### 🟦 Steam Workshop
+### Steam Workshop
 
 Recommended way: subscribe to the [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3126986993) and add the addon to the server collection. This way the library updates automatically, without manual downloading.
 
-### 📦 Manual
+### Manual
 
 Download the latest release from the [Releases](https://github.com/darkfated/mantle/releases/latest) page and extract it into the `garrysmod/addons/` folder.
 
-### 🔤 Font
+### Font
 
 The [Montserrat](https://steamcommunity.com/sharedfiles/filedetails/?id=2924839375) font is used for correct text display. It is connected automatically via `resource.AddWorkshop`, but it is better to add it to the server collection as well, in case the addon has not loaded yet.
 
 ---
 
-## 🧬 Project structure
+## Project structure
 
 ```
 lua/
@@ -182,7 +182,7 @@ lua/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Found a bug or want to suggest an improvement? Create an [Issue](https://github.com/darkfated/mantle/issues) or send a Pull Request.
 
@@ -190,7 +190,7 @@ The experimental macOS-style interface is located in the [`new-design`](https://
 
 ---
 
-## 🔐 License
+## License
 
 The project is distributed under the [**MIT Terms**](LICENSE).
 
