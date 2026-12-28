@@ -20,6 +20,7 @@ const sidebars = {
         "ui/text",
         "ui/panel",
         "ui/model-selector",
+        "ui/progress",
       ],
     },
     {
