@@ -26,7 +26,7 @@ end
 
 function PANEL:SetProgress(frac)
     frac = tonumber(frac) or 0
-    if frac != frac then frac = 0 end 
+    if frac != frac then frac = 0 end
 
     self.progress = math.Clamp(frac, 0, 1)
 end
@@ -49,7 +49,6 @@ end
 
 function PANEL:Paint(w, h)
     local now = RealTime()
-
 
     if !self.lastPaint or now - self.lastPaint > HIDDEN_TIME then
         self.shown = self.progress
@@ -77,7 +76,6 @@ function PANEL:Paint(w, h)
     :Draw()
 
     if self.shown > 0 then
-     
         RNDX.Rect(0, barY, math_max(BAR_H, w * self.shown), BAR_H)
             :Rad(BAR_H * 0.5)
             :Color(color)
