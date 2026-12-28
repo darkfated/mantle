@@ -123,6 +123,9 @@ tabl['en'] = {
     ui_text_long_word = 'VeryLongWordWithoutSpaces',
     ui_text_4 = 'This is a long text example that spans several lines. If the block is short in height, the last visible line will be trimmed with an ellipsis, but only when there is actually text beyond the block.\n\nA blank line between paragraphs is preserved as a separate break. CRLF and LF line breaks are handled the same way. Long words without spaces are split by UTF-8 characters, and the text must not overflow the available width.\n\nThis extra paragraph is needed to test height clipping, correct ellipsis, and the absence of stray characters at the end of the line.',
 
+    ui_category_progress = 'Progress bar',
+    ui_progress_text = 'Loading',
+
     popups_color = 'Color Picker',
     popups_color_open = 'Open Color Picker',
     popups_context = 'Context Menu',
@@ -233,6 +236,9 @@ tabl['ru'] = {
     ui_table_quality = 'Качество',
     ui_table_price = 'Цена',
     ui_category_table = 'Таблица',
+
+    ui_category_progress = 'Полоса прогресса',
+    ui_progress_text = 'Загрузка',
 
     ui_product_1_name = 'Молоко "Домик в деревне"',
     ui_product_1_type = 'Молочка',
@@ -416,6 +422,9 @@ tabl['fr'] = {
     ui_table_quality = 'Qualité',
     ui_table_price = 'Prix',
     ui_category_table = 'Tableau',
+
+    ui_category_progress = 'Barre de progression',
+    ui_progress_text = 'Chargement',
 
     ui_product_1_name = 'Lait "Maison de campagne"',
     ui_product_1_type = 'Produits laitiers',
