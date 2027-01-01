@@ -116,7 +116,7 @@ Two functions are available: `easeOutCubic` (fast start, smooth finish) and `eas
 
 ## Keeping a panel on screen
 
-Prevents a panel from going off the edge of the screen.
+Keeps the panel at least 5 pixels from each screen edge when space allows. If the panel fits but the margins do not, it is centered along that axis. A panel wider than the screen aligns to the left edge, and a taller one aligns to the top. The panel size stays the same.
 
 ```js
 local menu = vgui.Create('DPanel')
