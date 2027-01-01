@@ -79,7 +79,13 @@ function PANEL:Init()
             col = Mantle.color.gray
         end
 
-        draw.SimpleText(text, 'Fated.16', PAD, h * 0.5, col, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+        if self._labelText != text or self._labelWidth != w then
+            self._label = Mantle.func.fitText(text, 'Fated.16', w - PAD * 2)
+            self._labelText = text
+            self._labelWidth = w
+        end
+
+        draw.SimpleText(self._label, 'Fated.16', PAD, h * 0.5, col, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
     end
 
     self.btn.DoClick = function()

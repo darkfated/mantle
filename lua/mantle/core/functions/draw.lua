@@ -30,31 +30,38 @@ function Mantle.func.gradient(x, y, w, h, direction, color, radius, flags)
     rect:Draw()
 end
 
-function Mantle.func._fitText(text, font, maxWidth)
-    if maxWidth <= 0 then return '' end
-
-    surface.SetFont(font)
-    if surface.GetTextSize(text) <= maxWidth then return text end
-
-    local suffix = '...'
-    if surface.GetTextSize(suffix) > maxWidth then return '' end
-
+function Mantle.func._fitTextPrefix(text, maxWidth, measureText, suffix)
     local low, high = 1, (utf8.len(text) or 0) - 1
-    local result = suffix
+    local lastByte = 0
+
     while low <= high do
         local middle = math.floor((low + high) * 0.5)
-        local nextByte = utf8.offset(text, middle + 1)
-        local candidate = text:sub(1, nextByte - 1) .. suffix
-        if surface.GetTextSize(candidate) <= maxWidth then
-            result = candidate
+        local endByte = utf8.offset(text, middle + 1) - 1
+        if measureText(text:sub(1, endByte) .. suffix) <= maxWidth then
+            lastByte = endByte
             low = middle + 1
         else
             high = middle - 1
         end
     end
 
-    return result
+    return text:sub(1, lastByte)
 end
+
+function Mantle.func.fitText(text, font, maxWidth)
+    if maxWidth <= 0 then return '' end
+
+    surface.SetFont(font)
+    text = tostring(text or '')
+    if surface.GetTextSize(text) <= maxWidth then return text end
+
+    local suffix = '...'
+    if surface.GetTextSize(suffix) > maxWidth then return '' end
+
+    return Mantle.func._fitTextPrefix(text, maxWidth, surface.GetTextSize, suffix) .. suffix
+end
+
+Mantle.func._fitText = Mantle.func.fitText
 
 local function drawEntText(text, y)
     surface.SetFont('Fated.40')

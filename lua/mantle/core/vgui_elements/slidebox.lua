@@ -315,7 +315,7 @@ function PANEL:Paint(w, h)
         self._labelCacheText = self.text
         self._labelCacheWidth = labelMaxWidth
         self._labelCacheResult = (self.text != '' and labelMaxWidth > 0)
-            and Mantle.func._fitText(self.text, 'Fated.16', labelMaxWidth)
+            and Mantle.func.fitText(self.text, 'Fated.16', labelMaxWidth)
             or ''
     end
 

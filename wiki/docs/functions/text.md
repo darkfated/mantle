@@ -20,6 +20,14 @@ print(utf8.lower(txt))   -- "привет мир hello world"
 print(utf8.upper(txt))   -- "ПРИВЕТ МИР HELLO WORLD"
 ```
 
+## Fitting text to a width
+
+`Mantle.func.fitText(text, font, maxWidth)` returns a single-line label that fits within `maxWidth` pixels. It keeps the original text if it fits. Otherwise it shortens the text at a UTF-8 character boundary and adds `...`. If even the dots do not fit, it returns an empty string.
+
+```lua
+local label = Mantle.func.fitText('Downloading workshop content', 'Fated.16', 140)
+```
+
 ## Localization
 
 Strings are loaded from a `mantle_addons/myaddon/lang.lua` file. Each table holds language sections (en, ru, and so on) with keys.

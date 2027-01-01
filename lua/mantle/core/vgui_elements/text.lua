@@ -10,38 +10,6 @@ local function charIter(str)
     return string.gmatch(str, utf8.charpattern)
 end
 
-local function trimToFit(text, maxw, measureText)
-    if maxw <= 0 or measureText(text) <= maxw then
-        return maxw > 0 and text or ''
-    end
-
-    local chars = {}
-    for ch in charIter(text) do
-        chars[#chars + 1] = ch
-    end
-
-    local low, high = 0, #chars
-    while low < high do
-        local mid = math_floor((low + high + 1) * 0.5)
-        local candidate = table.concat(chars, '', 1, mid)
-
-        if measureText(candidate) <= maxw then
-            low = mid
-        else
-            high = mid - 1
-        end
-    end
-
-    if low == 0 then return '' end
-
-    local result = {}
-    for i = 1, low do
-        result[i] = chars[i]
-    end
-
-    return table.concat(result)
-end
-
 local function splitLongWord(word, maxw, measureText, lines)
     local piece = ''
 
@@ -152,15 +120,11 @@ local function wrapAndEllipsize(text, maxw, maxLines, measureText)
     end
 
     if measureText(ELLIPSIS) > maxw then
-        visible[maxLines] = trimToFit(pool, maxw, measureText)
+        visible[maxLines] = Mantle.func._fitTextPrefix(pool, maxw, measureText, '')
         return visible
     end
 
-    local function measureWithEllipsis(value)
-        return measureText(value .. ELLIPSIS)
-    end
-
-    local prefix = trimToFit(pool, maxw, measureWithEllipsis)
+    local prefix = Mantle.func._fitTextPrefix(pool, maxw, measureText, ELLIPSIS)
     prefix = string.gsub(prefix, '[%s%.]+$', '')
     visible[maxLines] = prefix .. ELLIPSIS
 

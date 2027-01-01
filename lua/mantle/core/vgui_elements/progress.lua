@@ -76,7 +76,7 @@ function PANEL:Paint(w, h)
 
         local available = w - self._percentWidth - TEXT_GAP
         if self._labelWidth != available or self._labelFont != self.font or self._labelText != self.text then
-            self._label = Mantle.func._fitText(self.text, self.font, available)
+            self._label = Mantle.func.fitText(self.text, self.font, available)
             self._labelWidth = available
             self._labelFont = self.font
             self._labelText = self.text
