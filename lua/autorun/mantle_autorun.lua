@@ -21,6 +21,7 @@ SOFTWARE.
 ]]
 
 if SERVER then
+    resource.AddWorkshop('2924839375') -- Font
     AddCSLuaFile('mantle/init.lua')
     AddCSLuaFile('mantle/modules/rndx.lua')
 end
