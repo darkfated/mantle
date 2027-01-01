@@ -9,12 +9,6 @@ local math_atan = math.atan
 local string_find = string.find
 local string_match = string.match
 
-local function colorAlpha(color, alpha)
-    if !color then return Color(255, 255, 255, math_floor(alpha or 255)) end
-
-    return Color(color.r, color.g, color.b, math_floor(math.Clamp(alpha or color.a or 255, 0, 255)))
-end
-
 local function getModelName(path)
     local name = string_match(path, '([^/]+)%.mdl$') or path
     name = string.gsub(name, '_', ' ')
@@ -79,10 +73,10 @@ function PANEL:Init()
             :Color(Mantle.color.focus_panel)
         :Draw()
 
-        local outline = Mantle.color.panel and Mantle.color.panel[3] or Mantle.color.gray
+        local outline = Mantle.color.panel and Mantle.color.panel[3] or Mantle.color.gray or color_white
         RNDX.Rect(0, 0, w, h)
             :Rad(16)
-            :Color(colorAlpha(outline, 38))
+            :Color(outline.r, outline.g, outline.b, 38)
             :Outline(1)
         :Draw()
     end
@@ -207,10 +201,10 @@ function PANEL:Init()
             :Color(Mantle.color.focus_panel)
         :Draw()
 
-        local outline = Mantle.color.panel and Mantle.color.panel[3] or Mantle.color.gray
+        local outline = Mantle.color.panel and Mantle.color.panel[3] or Mantle.color.gray or color_white
         RNDX.Rect(0, 0, w, h)
             :Rad(16)
-            :Color(colorAlpha(outline, 38))
+            :Color(outline.r, outline.g, outline.b, 38)
             :Outline(1)
         :Draw()
     end
@@ -465,14 +459,15 @@ function PANEL:_rebuildModelList()
                 local hovered = s:IsHovered()
 
                 if active then
+                    local theme = Mantle.color.theme or color_white
                     RNDX.Rect(0, 0, w, h)
                         :Rad(9)
-                        :Color(colorAlpha(Mantle.color.theme, 18))
+                        :Color(theme.r, theme.g, theme.b, 18)
                     :Draw()
 
                     RNDX.Rect(0, 0, w, h)
                         :Rad(9)
-                        :Color(colorAlpha(Mantle.color.theme, 100))
+                        :Color(theme.r, theme.g, theme.b, 100)
                         :Outline(1)
                     :Draw()
                 elseif hovered then

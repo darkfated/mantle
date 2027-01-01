@@ -49,7 +49,7 @@ function PANEL:Init()
         local a = math_floor((color.a or 255) * alpha * 0.35)
         RNDX.Rect(w * 0.5 - 1, 3, 2, math_max(0, h - 6))
             :Rad(2)
-            :Color(Color(color.r, color.g, color.b, a))
+            :Color(color.r, color.g, color.b, a)
         :Draw()
     end
 
@@ -70,7 +70,7 @@ function PANEL:Init()
 
         RNDX.Rect(x, 0, width, h)
             :Rad(32)
-            :Color(Color(color.r, color.g, color.b, a))
+            :Color(color.r, color.g, color.b, a)
         :Draw()
     end
 

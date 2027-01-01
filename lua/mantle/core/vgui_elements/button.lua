@@ -155,7 +155,7 @@ function PANEL:Paint(w, h)
         local hoverColor = self.colorHover or Mantle.color.button_hovered
         RNDX.Rect(0, 0, w, h)
             :Rad(self.radius)
-            :Color(Color(hoverColor.r, hoverColor.g, hoverColor.b, math_floor(hoverColor.a * self.hoverAmount)))
+            :Color(hoverColor.r, hoverColor.g, hoverColor.b, math_floor(hoverColor.a * self.hoverAmount))
         :Draw()
     end
 
@@ -168,7 +168,7 @@ function PANEL:Paint(w, h)
         local size = (1 - rippleAlpha) * math_max(w, h) * 2
         RNDX.Rect(self.rippleX - size * 0.5, self.rippleY - size * 0.5, size, size)
             :Rad(100)
-            :Color(Color(rippleColor.r, rippleColor.g, rippleColor.b, math_floor(rippleColor.a * rippleAlpha)))
+            :Color(rippleColor.r, rippleColor.g, rippleColor.b, math_floor(rippleColor.a * rippleAlpha))
         :Draw()
     end
 

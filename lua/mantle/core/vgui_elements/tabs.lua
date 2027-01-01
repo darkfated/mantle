@@ -28,20 +28,14 @@ local function getTabButton(self, tabId)
     return tab and tab._btn or nil
 end
 
-local function colorAlpha(color, alpha)
-    if !color then return Color(255, 255, 255, math_floor(alpha)) end
-    return Color(color.r, color.g, color.b, math_floor(math.Clamp(alpha, 0, 255)))
-end
-
-local function lerpColor(a, b, t)
-    if !a then a = Color(255, 255, 255, 255) end
-    if !b then b = Color(255, 255, 255, 255) end
-    return Color(
-        a.r + (b.r - a.r) * t,
-        a.g + (b.g - a.g) * t,
-        a.b + (b.b - a.b) * t,
-        a.a + (b.a - a.a) * t
-    )
+local function lerpColor(out, a, b, t)
+    a = a or color_white
+    b = b or color_white
+    out.r = a.r + (b.r - a.r) * t
+    out.g = a.g + (b.g - a.g) * t
+    out.b = a.b + (b.b - a.b) * t
+    out.a = a.a + (b.a - a.a) * t
+    return out
 end
 
 local function getClassicButtonHeight(self, tab)
@@ -106,17 +100,17 @@ function PANEL:_createTabBar()
     end
 
     frame.PaintOver = function(_, w, h)
-        local border = Mantle.color.gray or Mantle.color.icon
+        local border = Mantle.color.gray or Mantle.color.icon or color_white
         if self.tabStyle == 'modern' then
             RNDX.Rect(0, 0, w, h)
                 :Rad(13)
-                :Color(colorAlpha(border, 82))
+                :Color(border.r, border.g, border.b, 82)
                 :Outline(1)
             :Draw()
         else
             RNDX.Rect(0, 0, w, h)
                 :Rad(14)
-                :Color(colorAlpha(border, 68))
+                :Color(border.r, border.g, border.b, 68)
                 :Outline(1)
             :Draw()
         end
@@ -152,24 +146,24 @@ function PANEL:_createTabBar()
         if self.tabStyle == 'modern' then
             RNDX.Rect(0, 0, w, h)
                 :Rad(11)
-                :Color(Color(theme.r, theme.g, theme.b, math_floor(15 * a)))
+                :Color(theme.r, theme.g, theme.b, math_floor(15 * a))
             :Draw()
 
             RNDX.Rect(0, 0, w, h)
                 :Rad(11)
-                :Color(Color(theme.r, theme.g, theme.b, math_floor(220 * a)))
+                :Color(theme.r, theme.g, theme.b, math_floor(220 * a))
                 :Outline(self.indicatorHeight)
             :Draw()
         else
             local bg = Mantle.color.focus_panel
             RNDX.Rect(0, 0, w, h)
                 :Rad(9)
-                :Color(Color(bg.r, bg.g, bg.b, math_floor(bg.a * a)))
+                :Color(bg.r, bg.g, bg.b, math_floor(bg.a * a))
             :Draw()
 
             RNDX.Rect(0, 0, w, h)
                 :Rad(9)
-                :Color(Color(theme.r, theme.g, theme.b, math_floor(14 * a)))
+                :Color(theme.r, theme.g, theme.b, math_floor(14 * a))
                 :Outline(1)
             :Draw()
         end
@@ -326,6 +320,8 @@ function PANEL:_createTabButton(tab, id)
         end
     end
 
+    local blendedText = Color(255, 255, 255)
+    local blendedIcon = Color(255, 255, 255)
     btn.Paint = function(_, w, h)
         local theme = Mantle.color.theme
         local activeAmt = tab._active or 0
@@ -340,8 +336,8 @@ function PANEL:_createTabButton(tab, id)
             textColor = theme
             iconColor = theme
         else
-            textColor = lerpColor(Mantle.color.text, theme, activeAmt)
-            iconColor = lerpColor(Mantle.color.icon, theme, activeAmt)
+            textColor = lerpColor(blendedText, Mantle.color.text, theme, activeAmt)
+            iconColor = lerpColor(blendedIcon, Mantle.color.icon, theme, activeAmt)
         end
 
         if self.tabStyle == 'modern' then
@@ -349,7 +345,7 @@ function PANEL:_createTabButton(tab, id)
                 local hover = Mantle.color.tab_hover
                 RNDX.Rect(0, 0, w, h)
                     :Rad(11)
-                    :Color(colorAlpha(hover, hover.a * hoverAlpha))
+                    :Color(hover.r, hover.g, hover.b, math_floor(math.Clamp(hover.a * hoverAlpha, 0, 255)))
                 :Draw()
             end
 
@@ -373,7 +369,7 @@ function PANEL:_createTabButton(tab, id)
                 local hover = Mantle.color.tab_hover
                 RNDX.Rect(0, 0, w, h)
                     :Rad(9)
-                    :Color(colorAlpha(hover, hover.a * hoverAlpha))
+                    :Color(hover.r, hover.g, hover.b, math_floor(math.Clamp(hover.a * hoverAlpha, 0, 255)))
                 :Draw()
             end
 

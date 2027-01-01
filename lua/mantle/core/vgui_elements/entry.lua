@@ -64,7 +64,7 @@ function PANEL:_paintEntry(s, w, h)
         local theme = Mantle.color.theme
         RNDX.Rect(0, 0, w, h)
             :Rad(RADIUS)
-            :Color(Color(theme.r, theme.g, theme.b, math_floor(160 * self._focusLerp)))
+            :Color(theme.r, theme.g, theme.b, math_floor(160 * self._focusLerp))
             :Outline(1)
         :Draw()
     end

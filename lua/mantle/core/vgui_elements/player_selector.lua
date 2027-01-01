@@ -100,7 +100,7 @@ function Mantle.ui.player_selector(onSelect, filterFn)
                 local hv = Mantle.color.hover_overlay
                 RNDX.Rect(0, 0, w, h)
                     :Rad(14)
-                    :Color(Color(hv.r, hv.g, hv.b, math.floor(hv.a * self._hoverLerp)))
+                    :Color(hv.r, hv.g, hv.b, math.floor(hv.a * self._hoverLerp))
                 :Draw()
             end
 

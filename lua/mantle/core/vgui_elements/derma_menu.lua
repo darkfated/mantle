@@ -116,7 +116,7 @@ function PANEL:Paint(w, h)
     local bg = Mantle.color.background_panelpopup
     RNDX.Rect(0, 0, w, h)
         :Rad(RADIUS)
-        :Color(Color(bg.r, bg.g, bg.b, bg.a or 150))
+        :Color(bg.r, bg.g, bg.b, bg.a or 150)
     :Draw()
 
     if self._hoverA > 0.01 and self._hoverW > 0 and self._hoverDrawH > 0 then
@@ -125,7 +125,7 @@ function PANEL:Paint(w, h)
 
         RNDX.Rect(self._hoverX, self._hoverDrawY, self._hoverW, self._hoverDrawH)
             :Rad(8)
-            :Color(Color(hv.r, hv.g, hv.b, alpha))
+            :Color(hv.r, hv.g, hv.b, alpha)
         :Draw()
     end
 

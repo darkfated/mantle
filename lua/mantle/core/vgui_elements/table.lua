@@ -157,7 +157,7 @@ function PANEL:_createHoverBar()
         local hover = Mantle.color.hover_overlay
         RNDX.Rect(0, 0, w, h)
             :Rad(ROW_RADIUS)
-            :Color(Color(hover.r, hover.g, hover.b, math_floor(hover.a * alpha)))
+            :Color(hover.r, hover.g, hover.b, math_floor(hover.a * alpha))
         :Draw()
     end
 end
@@ -177,7 +177,7 @@ function PANEL:_createVBar()
         local color = Mantle.color.gray or Mantle.color.text
         RNDX.Rect(0, 3, w, math_max(0, h - 6))
             :Rad(32)
-            :Color(Color(color.r, color.g, color.b, math_floor((color.a or 255) * alpha)))
+            :Color(color.r, color.g, color.b, math_floor((color.a or 255) * alpha))
         :Draw()
     end
 
@@ -195,7 +195,7 @@ function PANEL:_createVBar()
 
         RNDX.Rect(x, 0, width, h)
             :Rad(32)
-            :Color(Color(color.r, color.g, color.b, math_floor((color.a or 255) * alpha)))
+            :Color(color.r, color.g, color.b, math_floor((color.a or 255) * alpha))
         :Draw()
     end
 
@@ -709,7 +709,7 @@ function PANEL:_createRowPanel(poolIndex)
             local color = Mantle.color.theme
             RNDX.Rect(0, 0, w, h)
                 :Rad(ROW_RADIUS)
-                :Color(Color(color.r, color.g, color.b, math_floor(color.a * s._selectedAlpha * 0.22)))
+                :Color(color.r, color.g, color.b, math_floor(color.a * s._selectedAlpha * 0.22))
             :Draw()
         end
 

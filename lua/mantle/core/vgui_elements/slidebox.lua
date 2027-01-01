@@ -329,14 +329,14 @@ function PANEL:Paint(w, h)
     if trackWidth > 0 then
         RNDX.Rect(start, BAR_Y, trackWidth, BAR_H)
             :Rad(BAR_H * 0.5)
-            :Color(Color(focusPanel.r, focusPanel.g, focusPanel.b, alpha))
+            :Color(focusPanel.r, focusPanel.g, focusPanel.b, alpha)
         :Draw()
 
         local activeWidth = trackWidth * fraction
         if activeWidth > 0.5 then
             RNDX.Rect(start, BAR_Y, activeWidth, BAR_H)
                 :Rad(BAR_H * 0.5)
-                :Color(Color(theme.r, theme.g, theme.b, alpha))
+                :Color(theme.r, theme.g, theme.b, alpha)
             :Draw()
         end
 
@@ -345,7 +345,7 @@ function PANEL:Paint(w, h)
             local haloAlpha = math_floor(hover.a * self._hoverLerp * (enabled and 1 or 0))
             if haloAlpha > 0 then
                 RNDX.Circle(handleX, handleY, HANDLE_R + 2)
-                    :Color(Color(hover.r, hover.g, hover.b, haloAlpha))
+                    :Color(hover.r, hover.g, hover.b, haloAlpha)
                 :Draw()
             end
         end
@@ -358,7 +358,7 @@ function PANEL:Paint(w, h)
 
         if handleAlpha > 0 then
             RNDX.Circle(handleX, handleY, HANDLE_R)
-                :Color(Color(theme.r, theme.g, theme.b, handleAlpha))
+                :Color(theme.r, theme.g, theme.b, handleAlpha)
             :Draw()
         end
     end

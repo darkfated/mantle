@@ -122,13 +122,16 @@ function PANEL:Paint(w, h)
 
         RNDX.Rect(innerX, innerY, INNER_SIZE, INNER_SIZE)
             :Rad(3.5)
-            :Color(Color(theme.r, theme.g, theme.b, fillAlpha))
+            :Color(theme.r, theme.g, theme.b, fillAlpha)
         :Draw()
     end
 
     local textColor = Mantle.color.text
     if !self:IsEnabled() then
-        textColor = Color(textColor.r, textColor.g, textColor.b, 110)
+        local disabled = self._disabledTextColor or Color(255, 255, 255, 110)
+        disabled.r, disabled.g, disabled.b = textColor.r, textColor.g, textColor.b
+        self._disabledTextColor = disabled
+        textColor = disabled
     end
 
     local textX = BOX_X + BOX_SIZE + 9

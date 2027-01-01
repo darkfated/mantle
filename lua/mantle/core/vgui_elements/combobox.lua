@@ -53,7 +53,7 @@ function PANEL:Init()
             local hv = Mantle.color.hover_overlay
             RNDX.Rect(0, 0, w, h)
                 :Rad(RADIUS)
-                :Color(Color(hv.r, hv.g, hv.b, math_floor(hv.a * self.hoverAnim)))
+                :Color(hv.r, hv.g, hv.b, math_floor(hv.a * self.hoverAnim))
             :Draw()
         end
 
@@ -61,11 +61,11 @@ function PANEL:Init()
             local theme = Mantle.color.theme
             RNDX.Rect(0, 0, w, h)
                 :Rad(RADIUS)
-                :Color(Color(theme.r, theme.g, theme.b, math_floor(60 * self._focusLerp)))
+                :Color(theme.r, theme.g, theme.b, math_floor(60 * self._focusLerp))
             :Draw()
             RNDX.Rect(0, 0, w, h)
                 :Rad(RADIUS)
-                :Color(Color(theme.r, theme.g, theme.b, math_floor(160 * self._focusLerp)))
+                :Color(theme.r, theme.g, theme.b, math_floor(160 * self._focusLerp))
                 :Outline(1)
             :Draw()
         end
