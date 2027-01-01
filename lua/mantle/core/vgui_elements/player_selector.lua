@@ -159,12 +159,11 @@ function Mantle.ui.player_selector(onSelect, filterFn)
         for _, pl in ipairs(list) do
             createPlayerCard(pl)
         end
-
-        sp:SetScroll(0)
     end
 
     search.textEntry.OnTextChanged = function()
         rebuild()
+        sp:SetScroll(0)
     end
 
     local btnClose = vgui.Create('MantleBtn', frame)
@@ -176,14 +175,29 @@ function Mantle.ui.player_selector(onSelect, filterFn)
         Mantle.func.sound()
     end
 
-    frame.OnRemove = function()
-        hook.Remove('PlayerConnect', 'MantlePlayerSelector')
-        hook.Remove('PlayerDisconnect', 'MantlePlayerSelector')
-        Mantle.ui.menu_player_selector = nil
+    local refreshPending = false
+    local function onPlayerChanged(_, ent)
+        if refreshPending or !ent:IsPlayer() then return end
+
+        -- EntityRemoved runs before the player leaves the client list.
+        refreshPending = true
+        timer.Simple(0, function()
+            refreshPending = false
+            if !IsValid(frame) or frame._closing or Mantle.ui.menu_player_selector != frame then return end
+            rebuild()
+        end)
     end
 
-    hook.Add('PlayerConnect', 'MantlePlayerSelector', rebuild)
-    hook.Add('PlayerDisconnect', 'MantlePlayerSelector', rebuild)
+    frame.OnRemove = function()
+        hook.Remove('NetworkEntityCreated', frame)
+        hook.Remove('EntityRemoved', frame)
+        if Mantle.ui.menu_player_selector == frame then
+            Mantle.ui.menu_player_selector = nil
+        end
+    end
+
+    hook.Add('NetworkEntityCreated', frame, onPlayerChanged)
+    hook.Add('EntityRemoved', frame, onPlayerChanged)
 
     rebuild()
 end
