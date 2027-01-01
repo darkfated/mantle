@@ -113,4 +113,4 @@ end
 
 ## Notes
 
-- When the element is removed, its ConVar sync timer is cleaned up automatically.
+- Removing the checkbox or calling `:SetConvar('')` disconnects it from the ConVar.

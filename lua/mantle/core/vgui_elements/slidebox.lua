@@ -6,7 +6,6 @@ local math_max = math.max
 local math_min = math.min
 local math_abs = math.abs
 local math_huge = math.huge
-local syncCounter = 0
 
 local HEIGHT = 68
 local SIDE_PADDING = 16
@@ -97,7 +96,6 @@ function PANEL:Init()
     self.smoothProgress = 0
     self._hoverLerp = 0
     self._dragLerp = 0
-    self._syncTimerName = nil
     self._convar_last = nil
 
     self._valueText = nil
@@ -111,12 +109,6 @@ function PANEL:Init()
     self.OnValueChanged = function() end
 end
 
-function PANEL:_removeConVarSync()
-    if !self._syncTimerName then return end
-    timer.Remove(self._syncTimerName)
-    self._syncTimerName = nil
-end
-
 function PANEL:_writeConVar(value)
     if !self.convar or self.convar == '' then return end
 
@@ -125,38 +117,21 @@ function PANEL:_writeConVar(value)
     self._convar_last = value
 end
 
-function PANEL:_createConVarSync()
-    self:_removeConVarSync()
-    if !self.convar or self.convar == '' then return end
+function PANEL:_syncConVar(cvar, force)
+    if self.dragging and !force then return end
 
-    syncCounter = syncCounter + 1
-    local timerName = 'MantleSlideSync' .. syncCounter
-    self._syncTimerName = timerName
+    local value = cvar:GetFloat()
+    if !isFinite(value) then return end
+    if !force and value == self._convar_last then return end
 
-    timer.Create(timerName, 0.15, 0, function()
-        if !IsValid(self) then
-            timer.Remove(timerName)
-            return
-        end
+    local name = self.convar
+    self:SetValue(value, true)
+    if !IsValid(self) or self.convar != name then return end
 
-        if !self.convar or self.convar == '' then return end
-
-        local cvar = GetConVar(self.convar)
-        if !cvar then return end
-
-        local convarValue = cvar:GetFloat()
-        if !isFinite(convarValue) then return end
-
-        if self._convar_last == nil or convarValue != self._convar_last then
-            self:SetValue(convarValue, true)
-
-            if self.value != convarValue then
-                self:_writeConVar(self.value)
-            else
-                self._convar_last = convarValue
-            end
-        end
-    end)
+    if self.value != value and self.value != tonumber(cvar:GetString()) then
+        self:_writeConVar(self.value)
+    end
+    self._convar_last = value
 end
 
 function PANEL:OnRemove()
@@ -164,7 +139,7 @@ function PANEL:OnRemove()
         self.dragging = false
         self:MouseCapture(false)
     end
-    self:_removeConVarSync()
+    Mantle.func._bindConVar(self, nil)
 end
 
 function PANEL:SetRange(minValue, maxValue, decimals)
@@ -193,51 +168,17 @@ function PANEL:SetRange(minValue, maxValue, decimals)
         self._labelCacheResult = nil
     end
 
-    if self.convar then
-        local cvar = GetConVar(self.convar)
-        local convarValue = cvar and cvar:GetFloat()
-
-        if isFinite(convarValue) then
-            self:SetValue(convarValue, true)
-            if self.value != convarValue then
-                self:_writeConVar(self.value)
-            else
-                self._convar_last = convarValue
-            end
-            return
-        end
+    local cvar = self.convar and GetConVar(self.convar)
+    if cvar and isFinite(cvar:GetFloat()) then
+        self:_syncConVar(cvar, true)
+    else
+        self:SetValue(self.value, true)
     end
-
-    self:SetValue(self.value, true)
 end
 
 function PANEL:SetConvar(name)
-    self:_removeConVarSync()
-
-    if !isstring(name) or name == '' then
-        self.convar = nil
-        self._convar_last = nil
-        return
-    end
-
-    self.convar = name
     self._convar_last = nil
-
-    local cvar = GetConVar(name)
-    if cvar then
-        local convarValue = cvar:GetFloat()
-        if isFinite(convarValue) then
-            self:SetValue(convarValue, true)
-
-            if self.value != convarValue then
-                self:_writeConVar(self.value)
-            else
-                self._convar_last = convarValue
-            end
-        end
-    end
-
-    self:_createConVarSync()
+    Mantle.func._bindConVar(self, isstring(name) and name != '' and name or nil)
 end
 
 function PANEL:SetText(text)

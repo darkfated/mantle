@@ -3,7 +3,6 @@ local PANEL = {}
 local math_abs = math.abs
 local math_floor = math.floor
 local LERP_SNAP = 0.001
-local syncCounter = 0
 
 local BOX_SIZE = 18
 local BOX_X = 9
@@ -20,7 +19,6 @@ function PANEL:Init()
     self.value = false
 
     self._checked = 0
-    self._convarTimerName = nil
 
     self._borderColor = nil
     self._lastCheckedForBorder = nil
@@ -62,46 +60,11 @@ function PANEL:GetValue()
 end
 
 function PANEL:SetConvar(convar)
-    if self._convarTimerName then
-        timer.Remove(self._convarTimerName)
-        self._convarTimerName = nil
-    end
-
-    self.convar = tostring(convar or '')
-
-    if self.convar == '' then return end
-
-    local c = GetConVar(self.convar)
-    if c then
-        self:SetValue(c:GetBool(), true)
-    end
-
-    self._convarTimerName = self:CreateConVarSyncTimer()
+    Mantle.func._bindConVar(self, tostring(convar or ''))
 end
 
-function PANEL:CreateConVarSyncTimer()
-    syncCounter = syncCounter + 1
-
-    local name = ('MantleCheckSync%d'):format(syncCounter)
-
-    timer.Create(name, 0.1, 0, function()
-        if !IsValid(self) then
-            timer.Remove(name)
-            return
-        end
-
-        if self.convar == '' then return end
-
-        local c = GetConVar(self.convar)
-        if !c then return end
-
-        local value = c:GetBool()
-        if self.value != value then
-            self:SetValue(value, true)
-        end
-    end)
-
-    return name
+function PANEL:_syncConVar(cvar)
+    self:SetValue(cvar:GetBool(), true)
 end
 
 function PANEL:OnMousePressed(mouseCode)
@@ -173,10 +136,7 @@ function PANEL:Paint(w, h)
 end
 
 function PANEL:OnRemove()
-    if self._convarTimerName then
-        timer.Remove(self._convarTimerName)
-        self._convarTimerName = nil
-    end
+    Mantle.func._bindConVar(self, '')
 end
 
 function PANEL:OnChange(newValue)
