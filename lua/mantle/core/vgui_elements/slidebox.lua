@@ -75,44 +75,6 @@ local function getTrackBounds(width)
     return start, finish, math_max(0, finish - start)
 end
 
-local function textSub(text, length)
-    if utf8 and utf8.sub then
-        return utf8.sub(text, 1, length)
-    end
-    return string.sub(text, 1, length)
-end
-
-local function fitText(text, font, maxWidth)
-    if maxWidth <= 0 then return '' end
-
-    surface.SetFont(font)
-    if surface.GetTextSize(text) <= maxWidth then return text end
-
-    local length = utf8 and utf8.len and utf8.len(text) or #text
-    if !length or length <= 0 then return '' end
-
-    local suffix = '...'
-    local suffixWidth = surface.GetTextSize(suffix)
-    if suffixWidth > maxWidth then return '' end
-
-    local low, high = 0, length
-    local result = suffix
-
-    while low <= high do
-        local middle = math_floor((low + high) * 0.5)
-        local candidate = textSub(text, middle) .. suffix
-
-        if surface.GetTextSize(candidate) <= maxWidth then
-            result = candidate
-            low = middle + 1
-        else
-            high = middle - 1
-        end
-    end
-
-    return result
-end
-
 local function getProgress(self)
     local range = self.maxValue - self.minValue
     if range <= 0 then return 0 end
@@ -412,7 +374,7 @@ function PANEL:Paint(w, h)
         self._labelCacheText = self.text
         self._labelCacheWidth = labelMaxWidth
         self._labelCacheResult = (self.text != '' and labelMaxWidth > 0)
-            and fitText(self.text, 'Fated.16', labelMaxWidth)
+            and Mantle.func._fitText(self.text, 'Fated.16', labelMaxWidth)
             or ''
     end
 

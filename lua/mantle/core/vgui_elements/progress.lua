@@ -1,10 +1,11 @@
 local PANEL = {}
 
 local math_abs = math.abs
-local math_max = math.max
+local math_min = math.min
 
 local BAR_H = 8
 local TEXT_Y = 10
+local TEXT_GAP = 8
 local PROGRESS_SPEED = 10
 local PROGRESS_SNAP = 0.001
 local HIDDEN_TIME = 0.25
@@ -64,20 +65,39 @@ function PANEL:Paint(w, h)
     local color = self.color or Mantle.color.theme
     local barY = h - BAR_H
 
+    local percent = math.Round(self.shown * 100) .. '%'
     if self.text != '' then
-        draw.SimpleText(self.text, self.font, 0, TEXT_Y, Mantle.color.text, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+        if self._percent != percent or self._percentFont != self.font then
+            surface.SetFont(self.font)
+            self._percentWidth = surface.GetTextSize(percent)
+            self._percent = percent
+            self._percentFont = self.font
+        end
+
+        local available = w - self._percentWidth - TEXT_GAP
+        if self._labelWidth != available or self._labelFont != self.font or self._labelText != self.text then
+            self._label = Mantle.func._fitText(self.text, self.font, available)
+            self._labelWidth = available
+            self._labelFont = self.font
+            self._labelText = self.text
+        end
+
+        if self._label != '' then
+            draw.SimpleText(self._label, self.font, 0, TEXT_Y, Mantle.color.text, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+        end
     end
 
-    draw.SimpleText(math.Round(self.shown * 100) .. '%', self.font, w, TEXT_Y, color, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
+    draw.SimpleText(percent, self.font, w, TEXT_Y, color, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
 
     RNDX.Rect(0, barY, w, BAR_H)
         :Rad(BAR_H * 0.5)
         :Color(Mantle.color.focus_panel)
     :Draw()
 
-    if self.shown > 0 then
-        RNDX.Rect(0, barY, math_max(BAR_H, w * self.shown), BAR_H)
-            :Rad(BAR_H * 0.5)
+    local fillWidth = w * self.shown
+    if fillWidth > 0 then
+        RNDX.Rect(0, barY, fillWidth, BAR_H)
+            :Rad(math_min(BAR_H, fillWidth) * 0.5)
             :Color(color)
         :Draw()
     end

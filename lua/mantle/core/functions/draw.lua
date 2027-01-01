@@ -30,6 +30,32 @@ function Mantle.func.gradient(x, y, w, h, direction, color, radius, flags)
     rect:Draw()
 end
 
+function Mantle.func._fitText(text, font, maxWidth)
+    if maxWidth <= 0 then return '' end
+
+    surface.SetFont(font)
+    if surface.GetTextSize(text) <= maxWidth then return text end
+
+    local suffix = '...'
+    if surface.GetTextSize(suffix) > maxWidth then return '' end
+
+    local low, high = 1, (utf8.len(text) or 0) - 1
+    local result = suffix
+    while low <= high do
+        local middle = math.floor((low + high) * 0.5)
+        local nextByte = utf8.offset(text, middle + 1)
+        local candidate = text:sub(1, nextByte - 1) .. suffix
+        if surface.GetTextSize(candidate) <= maxWidth then
+            result = candidate
+            low = middle + 1
+        else
+            high = middle - 1
+        end
+    end
+
+    return result
+end
+
 local function drawEntText(text, y)
     surface.SetFont('Fated.40')
     local tw, th = surface.GetTextSize(text)
