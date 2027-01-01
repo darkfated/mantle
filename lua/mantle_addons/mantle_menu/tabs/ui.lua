@@ -348,6 +348,20 @@ local function buildPanel(tab)
 
     textCategory:AddItem(panelTexts)
 
+    local progress = vgui.Create('MantleProgress')
+    progress:Dock(TOP)
+    progress:SetText(L('ui_progress_text'))
+    progress.Think = function(self)
+        self:SetProgress(math.sin(CurTime() * 0.4) * 0.5 + 0.5)
+    end
+
+    cat = vgui.Create('MantleCategory', panel)
+    cat:Dock(TOP)
+    cat:SetText(L('ui_category_progress'))
+    cat:SetActive(true)
+    progress:DockMargin(8, 8, 8, 8)
+    cat:AddItem(progress)
+
     return panel
 end
 
