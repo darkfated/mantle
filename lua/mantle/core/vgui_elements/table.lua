@@ -343,18 +343,12 @@ function PANEL:_updateHover(ft)
     end
 
     if math_abs(self._hoverA - targetA) > 0.001 then
-        self._hoverA = Mantle.func.approachExp(self._hoverA, targetA, targetA > 0 and 28 or 20, ft)
-        if math_abs(self._hoverA - targetA) < 0.005 then
-            self._hoverA = targetA
-        end
+        self._hoverA = Mantle.func.approachExp(self._hoverA, targetA, targetA > 0 and 28 or 20, ft, 0.005)
     end
 
     if self._hoverA > 0.001 then
         if math_abs(self._hoverY - targetY) > 0.35 then
-            self._hoverY = Mantle.func.approachExp(self._hoverY, targetY, 28, ft)
-            if math_abs(self._hoverY - targetY) < 0.35 then
-                self._hoverY = targetY
-            end
+            self._hoverY = Mantle.func.approachExp(self._hoverY, targetY, 28, ft, 0.35)
         end
     end
 
@@ -524,8 +518,7 @@ function PANEL:_afterScroll(ft, maxScroll, viewHeight, contentHeight)
 
     if !bar:IsVisible() or maxScroll <= 0 then
         if self._vbarAlpha != 0 then
-            self._vbarAlpha = Mantle.func.approachExp(self._vbarAlpha, 0, 6, ft)
-            if self._vbarAlpha < 0.005 then self._vbarAlpha = 0 end
+            self._vbarAlpha = Mantle.func.approachExp(self._vbarAlpha, 0, 6, ft, 0.005)
         end
         if self._vbarGripH != 0 then
             self._vbarGripY = 0
@@ -547,10 +540,7 @@ function PANEL:_afterScroll(ft, maxScroll, viewHeight, contentHeight)
 
     local targetAlpha = visible and 1 or 0
     if math_abs(self._vbarAlpha - targetAlpha) > 0.001 then
-        self._vbarAlpha = Mantle.func.approachExp(self._vbarAlpha, targetAlpha, visible and 16 or 5, ft)
-        if math_abs(self._vbarAlpha - targetAlpha) < 0.005 then
-            self._vbarAlpha = targetAlpha
-        end
+        self._vbarAlpha = Mantle.func.approachExp(self._vbarAlpha, targetAlpha, visible and 16 or 5, ft, 0.005)
     end
 
     local trackHeight = bar:GetTall()
@@ -573,10 +563,7 @@ function PANEL:_afterScroll(ft, maxScroll, viewHeight, contentHeight)
         self._lastAppliedOffset = self.offset
     else
         if math_abs(self._vbarGripY - targetY) > 0.35 then
-            self._vbarGripY = Mantle.func.approachExp(self._vbarGripY, targetY, 18, ft)
-            if math_abs(self._vbarGripY - targetY) < 0.35 then
-                self._vbarGripY = targetY
-            end
+            self._vbarGripY = Mantle.func.approachExp(self._vbarGripY, targetY, 18, ft, 0.35)
         end
     end
 
@@ -699,10 +686,7 @@ function PANEL:_createRowPanel(poolIndex)
         local targetAlpha = selected and 1 or 0
 
         if math_abs(s._selectedAlpha - targetAlpha) > 0.001 then
-            s._selectedAlpha = Mantle.func.approachExp(s._selectedAlpha, targetAlpha, 20, FrameTime())
-            if math_abs(s._selectedAlpha - targetAlpha) < 0.005 then
-                s._selectedAlpha = targetAlpha
-            end
+            s._selectedAlpha = Mantle.func.approachExp(s._selectedAlpha, targetAlpha, 20, FrameTime(), 0.005)
         end
 
         if s._selectedAlpha > 0.01 then

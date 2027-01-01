@@ -1,6 +1,5 @@
 local PANEL = {}
 
-local math_abs = math.abs
 local math_floor = math.floor
 local LERP_SNAP = 0.001
 
@@ -81,10 +80,7 @@ function PANEL:Think()
     local checked = self._checked
 
     if checked != checkedTarget then
-        checked = Mantle.func.approachExp(checked, checkedTarget, 16, FrameTime())
-        if math_abs(checked - checkedTarget) < LERP_SNAP then
-            checked = checkedTarget
-        end
+        checked = Mantle.func.approachExp(checked, checkedTarget, 16, FrameTime(), LERP_SNAP)
         self._checked = checked
     end
 end

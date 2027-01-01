@@ -64,7 +64,9 @@ end)
 
 ## Экспоненциальное приближение
 
-`approachExp(current, target, speed, dt)` плавно приближает значение к целевому. Подходит для инерционных движений: квадрат плавно съезжает вниз.
+`Mantle.func.approachExp(current, target, speed, dt, snap)` плавно приближает значение к цели. В `dt` передайте время в секундах с предыдущего кадра.
+
+Если после шага до цели осталось не больше `snap`, функция возвращает точное целевое значение. В примере квадрат останавливается в конечной точке, когда до неё остаётся полпикселя или меньше. Для непрерывного сглаживания опустите `snap`.
 
 ![](/img/docs/functions/layout-2.webp)
 
@@ -73,7 +75,7 @@ local offset = 0
 local target = 200
 
 hook.Add('HUDPaint', 'Test', function()
-    offset = Mantle.func.approachExp(offset, target, 10, FrameTime())
+    offset = Mantle.func.approachExp(offset, target, 10, FrameTime(), 0.5)
 
     local w, h = 300, 120
     local x, y = (ScrW() - w) / 2, (ScrH() - h) / 2

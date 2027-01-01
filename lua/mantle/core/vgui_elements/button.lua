@@ -3,7 +3,6 @@ local PANEL = {}
 local math_clamp = math.Clamp
 local math_max = math.max
 local math_floor = math.floor
-local math_abs = math.abs
 
 local HOVER_SNAP = 0.005
 local RIPPLE_SNAP = 0.01
@@ -136,10 +135,7 @@ function PANEL:Paint(w, h)
     local hoverTarget = hovered and 1 or 0
 
     if self.hoverAmount != hoverTarget then
-        self.hoverAmount = Mantle.func.approachExp(self.hoverAmount, hoverTarget, 14, FrameTime())
-        if math_abs(self.hoverAmount - hoverTarget) < HOVER_SNAP then
-            self.hoverAmount = hoverTarget
-        end
+        self.hoverAmount = Mantle.func.approachExp(self.hoverAmount, hoverTarget, 14, FrameTime(), HOVER_SNAP)
     end
 
     RNDX.Rect(0, 0, w, h)

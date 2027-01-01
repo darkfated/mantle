@@ -173,10 +173,7 @@ function PANEL:Think()
     local ft = FrameTime()
 
     if self._anim != self._animTarget then
-        self._anim = Mantle.func.approachExp(self._anim, self._animTarget, self._animSpeed, ft)
-        if math_abs(self._anim - self._animTarget) < ANIM_SNAP then
-            self._anim = self._animTarget
-        end
+        self._anim = Mantle.func.approachExp(self._anim, self._animTarget, self._animSpeed, ft, ANIM_SNAP)
     end
 
     local anim = self._anim

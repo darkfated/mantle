@@ -64,7 +64,9 @@ end)
 
 ## Exponential approach
 
-`approachExp(current, target, speed, dt)` smoothly moves a value toward its target. It is a good fit for inertia-like motion: the square glides downward.
+`Mantle.func.approachExp(current, target, speed, dt, snap)` smoothly moves a value toward its target. Pass the elapsed time in seconds as `dt`.
+
+The optional `snap` sets the distance at which the function returns the exact target after a step. In this example, the square stops when it gets within half a pixel of the target. Omit `snap` for continuous smoothing.
 
 ![](/img/docs/functions/layout-2.webp)
 
@@ -73,7 +75,7 @@ local offset = 0
 local target = 200
 
 hook.Add('HUDPaint', 'Test', function()
-    offset = Mantle.func.approachExp(offset, target, 10, FrameTime())
+    offset = Mantle.func.approachExp(offset, target, 10, FrameTime(), 0.5)
 
     local w, h = 300, 120
     local x, y = (ScrW() - w) / 2, (ScrH() - h) / 2

@@ -1,7 +1,6 @@
 local PANEL = {}
 
 local math_floor = math.floor
-local math_abs = math.abs
 
 local HEIGHT = 32
 local PAD = 12
@@ -30,18 +29,12 @@ function PANEL:Init()
 
         local hoverTarget = button:IsHovered() and 1 or 0
         if self.hoverAnim != hoverTarget then
-            self.hoverAnim = Mantle.func.approachExp(self.hoverAnim, hoverTarget, 12, ft)
-            if math_abs(self.hoverAnim - hoverTarget) < LERP_SNAP then
-                self.hoverAnim = hoverTarget
-            end
+            self.hoverAnim = Mantle.func.approachExp(self.hoverAnim, hoverTarget, 12, ft, LERP_SNAP)
         end
 
         local focusTarget = self.opened and 1 or 0
         if self._focusLerp != focusTarget then
-            self._focusLerp = Mantle.func.approachExp(self._focusLerp, focusTarget, 10, ft)
-            if math_abs(self._focusLerp - focusTarget) < LERP_SNAP then
-                self._focusLerp = focusTarget
-            end
+            self._focusLerp = Mantle.func.approachExp(self._focusLerp, focusTarget, 10, ft, LERP_SNAP)
         end
 
         RNDX.Rect(0, 0, w, h)

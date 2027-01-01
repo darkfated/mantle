@@ -261,28 +261,19 @@ function PANEL:Paint(w, h)
 
     local targetHover = hovered and 1 or 0
     if self._hoverLerp != targetHover then
-        self._hoverLerp = Mantle.func.approachExp(self._hoverLerp, targetHover, HOVER_SPEED, ft)
-        if math_abs(self._hoverLerp - targetHover) < LERP_SNAP then
-            self._hoverLerp = targetHover
-        end
+        self._hoverLerp = Mantle.func.approachExp(self._hoverLerp, targetHover, HOVER_SPEED, ft, LERP_SNAP)
     end
 
     local targetDrag = self.dragging and 1 or 0
     if self._dragLerp != targetDrag then
-        self._dragLerp = Mantle.func.approachExp(self._dragLerp, targetDrag, DRAG_SPEED, ft)
-        if math_abs(self._dragLerp - targetDrag) < LERP_SNAP then
-            self._dragLerp = targetDrag
-        end
+        self._dragLerp = Mantle.func.approachExp(self._dragLerp, targetDrag, DRAG_SPEED, ft, LERP_SNAP)
     end
 
     local start, _, trackWidth = getTrackBounds(w)
     local targetProgress = getProgress(self)
 
     if self.smoothProgress != targetProgress then
-        self.smoothProgress = Mantle.func.approachExp(self.smoothProgress, targetProgress, PROGRESS_SPEED, ft)
-        if math_abs(self.smoothProgress - targetProgress) < PROGRESS_SNAP then
-            self.smoothProgress = targetProgress
-        end
+        self.smoothProgress = Mantle.func.approachExp(self.smoothProgress, targetProgress, PROGRESS_SPEED, ft, PROGRESS_SNAP)
     end
 
     local fraction = self.smoothProgress

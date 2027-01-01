@@ -16,13 +16,6 @@ local SNAP_ALPHA = 1
 local SNAP_HOVER = 0.01
 local SNAP_ACTIVE = 0.01
 
-local function approachSnap(current, target, speed, dt, snap)
-    if current == target then return target end
-    local next = Mantle.func.approachExp(current, target, speed, dt)
-    if math_abs(next - target) <= snap then return target end
-    return next
-end
-
 local function getTabButton(self, tabId)
     local tab = self.tabs[tabId]
     return tab and tab._btn or nil
@@ -207,7 +200,7 @@ function PANEL:_updateIndicator(dt)
 
     if !IsValid(btn) or !IsValid(tabFrame) then
         if st.alpha > 0 then
-            st.alpha = approachSnap(st.alpha, 0, INDICATOR_SPEED, dt, SNAP_ALPHA)
+            st.alpha = Mantle.func.approachExp(st.alpha, 0, INDICATOR_SPEED, dt, SNAP_ALPHA)
         end
         if st.alpha == 0 then
             self._indicatorDirty = false
@@ -233,10 +226,10 @@ function PANEL:_updateIndicator(dt)
         return
     end
 
-    local nx = approachSnap(st.x, targetX, speed, dt, SNAP_POS)
-    local ny = approachSnap(st.y, targetY, speed, dt, SNAP_POS)
-    local nw = approachSnap(st.w, targetW, speed, dt, SNAP_POS)
-    local nh = approachSnap(st.h, targetH, speed, dt, SNAP_POS)
+    local nx = Mantle.func.approachExp(st.x, targetX, speed, dt, SNAP_POS)
+    local ny = Mantle.func.approachExp(st.y, targetY, speed, dt, SNAP_POS)
+    local nw = Mantle.func.approachExp(st.w, targetW, speed, dt, SNAP_POS)
+    local nh = Mantle.func.approachExp(st.h, targetH, speed, dt, SNAP_POS)
 
     if nx != st.x or ny != st.y or nw != st.w or nh != st.h then
         st.x, st.y, st.w, st.h = nx, ny, nw, nh
@@ -244,7 +237,7 @@ function PANEL:_updateIndicator(dt)
         indicator:SetSize(nw, nh)
     end
 
-    st.alpha = approachSnap(st.alpha, 255, speed, dt, SNAP_ALPHA)
+    st.alpha = Mantle.func.approachExp(st.alpha, 255, speed, dt, SNAP_ALPHA)
 
     if nx == targetX and ny == targetY and nw == targetW and nh == targetH and st.alpha == 255 then
         self._indicatorDirty = false
@@ -516,13 +509,13 @@ function PANEL:Think()
         local hover = tab._hover or 0
         if hover != hoverTarget then
             local speed = adjacent and HOVER_SPEED_ADJACENT or HOVER_SPEED
-            tab._hover = approachSnap(hover, hoverTarget, speed, ft, SNAP_HOVER)
+            tab._hover = Mantle.func.approachExp(hover, hoverTarget, speed, ft, SNAP_HOVER)
         end
 
         local active = tab._active or 0
         if active != activeTarget then
             local speed = adjacent and (ACTIVE_SPEED * 1.5) or ACTIVE_SPEED
-            tab._active = approachSnap(active, activeTarget, speed, ft, SNAP_ACTIVE)
+            tab._active = Mantle.func.approachExp(active, activeTarget, speed, ft, SNAP_ACTIVE)
         end
     end
 

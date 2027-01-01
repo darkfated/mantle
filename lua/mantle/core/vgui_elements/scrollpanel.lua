@@ -244,10 +244,7 @@ function PANEL:_afterScroll(ft, maxScroll, viewH, contentH)
     local visible = hovered or moving or recentlyUsed
 
     local targetAlpha = visible and 1 or 0
-    local newAlpha = Mantle.func.approachExp(self._vbarAlpha, targetAlpha, visible and 16 or 5, ft)
-    if math_abs(newAlpha - targetAlpha) < 0.005 then
-        newAlpha = targetAlpha
-    end
+    local newAlpha = Mantle.func.approachExp(self._vbarAlpha, targetAlpha, visible and 16 or 5, ft, 0.005)
     self._vbarAlpha = newAlpha
 
     local cursor = newAlpha > 0.1 and 'hand' or 'arrow'
@@ -289,13 +286,9 @@ function PANEL:_afterScroll(ft, maxScroll, viewH, contentH)
         if self._vb_gripH == nil then self._vb_gripH = visualGripH end
         if self._vb_gripY == nil then self._vb_gripY = desiredY end
 
-        local newGripH = Mantle.func.approachExp(self._vb_gripH, visualGripH, 18, ft)
-        if math_abs(newGripH - visualGripH) < 0.25 then newGripH = visualGripH end
-        self._vb_gripH = newGripH
+        self._vb_gripH = Mantle.func.approachExp(self._vb_gripH, visualGripH, 18, ft, 0.25)
 
-        local newGripY = Mantle.func.approachExp(self._vb_gripY, desiredY, 22, ft)
-        if math_abs(newGripY - desiredY) < 0.25 then newGripY = desiredY end
-        self._vb_gripY = newGripY
+        self._vb_gripY = Mantle.func.approachExp(self._vb_gripY, desiredY, 22, ft, 0.25)
     end
 
     local finalH = math_max(1, math_floor(self._vb_gripH))

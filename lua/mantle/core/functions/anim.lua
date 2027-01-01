@@ -1,6 +1,13 @@
-function Mantle.func.approachExp(current, target, speed, dt)
-    local t = 1 - math.exp(-speed * dt)
-    return current + (target - current) * t
+local math_abs = math.abs
+local math_exp = math.exp
+
+function Mantle.func.approachExp(current, target, speed, dt, snap)
+    if current == target then return target end
+
+    local t = 1 - math_exp(-speed * dt)
+    local value = current + (target - current) * t
+    if snap and math_abs(value - target) <= snap then return target end
+    return value
 end
 
 function Mantle.func.easeOutCubic(t)
@@ -16,7 +23,7 @@ function Mantle.func.easeInOutCubic(t)
 end
 
 function Mantle.func.LerpColor(speed, from, to, dt)
-    local t = 1 - math.exp(-speed * (dt or FrameTime()))
+    local t = 1 - math_exp(-speed * (dt or FrameTime()))
 
     return Color(
         from.r + (to.r - from.r) * t,

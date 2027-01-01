@@ -49,10 +49,7 @@ function PANEL:_paintEntry(s, w, h)
 
     local focusTarget = editing and 1 or 0
     if self._focusLerp != focusTarget then
-        self._focusLerp = Mantle.func.approachExp(self._focusLerp, focusTarget, 10, ft)
-        if math_abs(self._focusLerp - focusTarget) < LERP_SNAP then
-            self._focusLerp = focusTarget
-        end
+        self._focusLerp = Mantle.func.approachExp(self._focusLerp, focusTarget, 10, ft, LERP_SNAP)
     end
 
     RNDX.Rect(0, 0, w, h)
@@ -88,10 +85,7 @@ function PANEL:_paintEntry(s, w, h)
     local desiredOffset = math_max(0, textW - availableW)
 
     if self._textOffset != desiredOffset then
-        self._textOffset = Mantle.func.approachExp(self._textOffset, desiredOffset, 24, ft)
-        if math_abs(self._textOffset - desiredOffset) < OFFSET_SNAP then
-            self._textOffset = desiredOffset
-        end
+        self._textOffset = Mantle.func.approachExp(self._textOffset, desiredOffset, 24, ft, OFFSET_SNAP)
     end
 
     local text = self.placeholder
@@ -108,10 +102,7 @@ function PANEL:_paintEntry(s, w, h)
         local blinkTarget = math_floor(math_curtime() * 1.5) % 2 == 0 and 255 or 0
 
         if math_abs(self._caretAlpha - blinkTarget) > CARET_ALPHA_SNAP then
-            self._caretAlpha = Mantle.func.approachExp(self._caretAlpha, blinkTarget, 16, ft)
-            if math_abs(self._caretAlpha - blinkTarget) < CARET_ALPHA_SNAP then
-                self._caretAlpha = blinkTarget
-            end
+            self._caretAlpha = Mantle.func.approachExp(self._caretAlpha, blinkTarget, 16, ft, CARET_ALPHA_SNAP)
         end
 
         self._caretColor.a = self._caretAlpha

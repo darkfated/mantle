@@ -1,6 +1,5 @@
 local PANEL = {}
 
-local math_abs = math.abs
 local math_min = math.min
 
 local BAR_H = 8
@@ -54,10 +53,7 @@ function PANEL:Paint(w, h)
     if !self.lastPaint or now - self.lastPaint > HIDDEN_TIME then
         self.shown = self.progress
     elseif self.shown != self.progress then
-        self.shown = Mantle.func.approachExp(self.shown, self.progress, PROGRESS_SPEED, FrameTime())
-        if math_abs(self.shown - self.progress) < PROGRESS_SNAP then
-            self.shown = self.progress
-        end
+        self.shown = Mantle.func.approachExp(self.shown, self.progress, PROGRESS_SPEED, FrameTime(), PROGRESS_SNAP)
     end
 
     self.lastPaint = now

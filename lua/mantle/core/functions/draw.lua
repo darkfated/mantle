@@ -115,8 +115,7 @@ function Mantle.func.draw_ent_text(ent, text, posY)
     local disappearSpeed = 12
     local speed = (target > prev) and appearSpeed or disappearSpeed
 
-    local cur = Mantle.func.approachExp(prev, target, speed, dt)
-    if math.abs(cur - target) < 0.0005 then cur = target end
+    local cur = Mantle.func.approachExp(prev, target, speed, dt, 0.0005)
     Mantle.func.ents_scales[idx] = cur
 
     local eased = Mantle.func.easeInOutCubic(cur)
