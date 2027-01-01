@@ -141,6 +141,7 @@ iconBtn:SetIcon(Material('icon16/star.png'), 16)
 
 ## Notes
 
+- Long labels are shortened with `...`. If the label cannot fit beside the icon, the button centers the icon alone. Oversized icons shrink to fit the button.
 - The remaining methods are inherited from [DButton](https://wiki.facepunch.com/gmod/DButton).
 - The default button colors come from the Mantle theme; setting custom values means the theme will no longer change the colors.
 - The built-in `DoClick` plays `mantle/btn_click.ogg` via `Mantle.func.sound()`. If you override `DoClick`, call the sound manually: `Mantle.func.sound()`.

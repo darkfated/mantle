@@ -2,8 +2,11 @@ local PANEL = {}
 
 local math_clamp = math.Clamp
 local math_max = math.max
+local math_min = math.min
 local math_floor = math.floor
 
+local ICON_GAP = 6
+local TEXT_PADDING = 6
 local HOVER_SNAP = 0.005
 local RIPPLE_SNAP = 0.01
 
@@ -26,9 +29,6 @@ function PANEL:Init()
     self.rippleSpeed = 4
 
     self._iconValid = false
-    self._textWidth = nil
-    self._textWidthFor = nil
-    self._textFontFor = nil
 
     self:SetText('')
 end
@@ -40,7 +40,6 @@ end
 function PANEL:SetFont(font)
     if self.font == font then return end
     self.font = font
-    self._textWidthFor = nil
 end
 
 function PANEL:SetRadius(rad)
@@ -56,7 +55,6 @@ end
 function PANEL:SetTxt(text)
     if self.text == text then return end
     self.text = text
-    self._textWidthFor = nil
 end
 
 function PANEL:SetColor(color)
@@ -84,49 +82,55 @@ function PANEL:OnMousePressed(mousecode)
     end
 end
 
-function PANEL:_getTextWidth()
-    local text = self.text
-    local font = self.font
+function PANEL:_getLabel(available)
+    if self._labelText != self.text or self._labelFont != self.font or self._labelSpace != available then
+        local label = tostring(self.text or ''):gsub('[\r\n\t]+', ' ')
+        surface.SetFont(self.font)
+        local width = surface.GetTextSize(label)
 
-    if self._textWidthFor == text and self._textFontFor == font and self._textWidth then
-        return self._textWidth
+        if width > available then
+            local limit = available - TEXT_PADDING * 2
+            if limit < surface.GetTextSize('...') then limit = available end
+            label = Mantle.func.fitText(label, self.font, limit)
+            width = label != '' and surface.GetTextSize(label) or 0
+        end
+
+        self._labelText = self.text
+        self._labelFont = self.font
+        self._labelSpace = available
+        self._label = label
+        self._labelWidth = width
     end
 
-    surface.SetFont(font)
-    local tw = select(1, surface.GetTextSize(text))
-    self._textWidth = tw
-    self._textWidthFor = text
-    self._textFontFor = font
-    return tw
+    return self._label, self._labelWidth
 end
 
 function PANEL:_drawContent(w, h)
-    local hasIcon = self._iconValid
-    local hasText = self.text != ''
+    if w <= 0 or h <= 0 then return end
 
-    if hasText then
-        local tw = self:_getTextWidth()
-        local iconSize = self.iconSize
-        local total = tw + (hasIcon and (iconSize + 6) or 0)
-        local startX = (w - total) * 0.5
-        local cy = h * 0.5
-        local iconColor = Mantle.color.icon
+    local iconSize = self._iconValid and math_clamp(self.iconSize, 0, math_min(w, h)) or 0
+    local hasIcon = iconSize > 0
+    local gap = hasIcon and ICON_GAP or 0
+    local label, width = '', 0
 
-        if hasIcon then
-            RNDX.Rect(startX, cy - iconSize * 0.5, iconSize, iconSize)
-                :Material(self.icon)
-                :Color(iconColor)
-            :Draw()
-            startX = startX + iconSize + 6
-        end
+    if self.text != '' then
+        label, width = self:_getLabel(w - iconSize - gap)
+    end
 
-        draw.SimpleText(self.text, self.font, startX + tw * 0.5, cy, Mantle.color.text, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
-    elseif hasIcon then
-        local iconSize = self.iconSize
-        RNDX.Rect((w - iconSize) * 0.5, (h - iconSize) * 0.5, iconSize, iconSize)
+    local cy = h * 0.5
+    local textX = w * 0.5
+    if hasIcon then
+        local contentWidth = iconSize + (label != '' and gap + width or 0)
+        local iconX = (w - contentWidth) * 0.5
+        RNDX.Rect(iconX, cy - iconSize * 0.5, iconSize, iconSize)
             :Material(self.icon)
             :Color(Mantle.color.icon)
         :Draw()
+        textX = iconX + iconSize + gap + width * 0.5
+    end
+
+    if label != '' then
+        draw.SimpleText(label, self.font, textX, cy, Mantle.color.text, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
     end
 end
 
