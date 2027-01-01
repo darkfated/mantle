@@ -8,8 +8,6 @@ local PAD = 12
 local RADIUS = 12
 local LERP_SNAP = 0.005
 
-local DEFAULT_PLACEHOLDER
-
 function PANEL:Init()
     self:DockMargin(8, 8, 8, 8)
     self.choices = {}
@@ -21,10 +19,6 @@ function PANEL:Init()
     self.hoverAnim = 0
     self._focusLerp = 0
     self.OnSelect = function(_, _, _) end
-
-    if !DEFAULT_PLACEHOLDER then
-        DEFAULT_PLACEHOLDER = Mantle.lang.get('mantle', 'color_select') .. '...'
-    end
 
     self.btn = vgui.Create('Button', self)
     self.btn:Dock(FILL)
@@ -81,7 +75,7 @@ function PANEL:Init()
             text = self.selected
             col = Mantle.color.theme
         else
-            text = self.placeholder or DEFAULT_PLACEHOLDER
+            text = self.placeholder or Mantle.lang.get('mantle', 'combobox_default_placeholder')
             col = Mantle.color.gray
         end
 

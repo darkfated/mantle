@@ -37,6 +37,7 @@ tabl['en'] = {
 
     btn_default = 'Button',
 
+    combobox_default_placeholder = 'Select...',
     entry_default_placeholder = 'Enter text',
 
     legacy_close_window = 'Close window',
@@ -101,6 +102,7 @@ tabl['ru'] = {
 
     btn_default = 'Кнопка',
 
+    combobox_default_placeholder = 'Выбрать...',
     entry_default_placeholder = 'Введите текст',
 
     legacy_close_window = 'Закрыть окно',
@@ -165,6 +167,7 @@ tabl['fr'] = {
 
     btn_default = 'Bouton',
 
+    combobox_default_placeholder = 'Sélectionner...',
     entry_default_placeholder = 'Saisir du texte',
 
     legacy_close_window = 'Fermer la fenêtre',
