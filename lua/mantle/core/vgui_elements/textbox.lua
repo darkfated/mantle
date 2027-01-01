@@ -17,17 +17,25 @@ function Mantle.ui.text_box(title, desc, callback)
     entry:DockMargin(0, 0, 0, 8)
     entry:SetTitle(desc)
 
-    local function applyFunction()
-        callback(entry:GetValue())
+    local function canSubmit()
+        return IsValid(window) and !window._closing and IsValid(entry) and Mantle.ui.menu_text_box == window
+    end
+
+    local function submit()
+        if !canSubmit() then return false end
+
+        local value = entry:GetValue()
         window:Close()
+        callback(value)
+        return true
     end
 
     entry.textEntry.OnEnter = function()
-        applyFunction()
+        submit()
     end
 
     timer.Simple(0.1, function()
-        if IsValid(entry) then
+        if canSubmit() and IsValid(entry.textEntry) then
             entry.textEntry:RequestFocus()
         end
     end)
@@ -37,7 +45,6 @@ function Mantle.ui.text_box(title, desc, callback)
     btnAccept:SetTall(32)
     btnAccept:SetTxt(Mantle.lang.get('mantle', 'apply'))
     btnAccept.DoClick = function()
-        applyFunction()
-        Mantle.func.sound()
+        if submit() then Mantle.func.sound() end
     end
 end
