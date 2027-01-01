@@ -6,18 +6,19 @@ function Mantle.lang.get(addon, key)
     end
 
     local lang = GetConVar('gmod_language'):GetString()
-    local langTable = addonTable[lang] or addonTable[Mantle.lang.default]
+    local langTable = addonTable[lang]
+    local translation = langTable and langTable[key]
+    if translation then return translation end
 
-    if !langTable then
-        for _, v in pairs(addonTable) do
-            langTable = v
-            break
-        end
-        if !langTable then
-            print('Mantle.lang.get: addon "' .. addon .. '" has no language tables!')
-            return key
-        end
+    local defaultTable = addonTable[Mantle.lang.default]
+    if langTable or defaultTable or addonTable.en then
+        return (defaultTable and defaultTable[key]) or (addonTable.en and addonTable.en[key]) or key
     end
 
-    return langTable[key] or key
+    for _, translations in pairs(addonTable) do
+        return translations[key] or key
+    end
+
+    print('Mantle.lang.get: addon "' .. addon .. '" has no language tables!')
+    return key
 end
