@@ -1,4 +1,5 @@
 local CARD_HEIGHT = 56
+local CARD_GAP = 8
 
 function Mantle.ui.player_selector(onSelect, filterFn)
     if IsValid(Mantle.ui.menu_player_selector) then
@@ -39,7 +40,7 @@ function Mantle.ui.player_selector(onSelect, filterFn)
             return na < nb
         end)
 
-        return list
+        return list, names
     end
 
     local search = vgui.Create('MantleEntry', frame)
@@ -63,16 +64,18 @@ function Mantle.ui.player_selector(onSelect, filterFn)
     local sp = vgui.Create('MantleScrollPanel', frame)
     sp:Dock(FILL)
 
+    local listPanel = vgui.Create('Panel', sp:GetCanvas())
+    listPanel:Dock(TOP)
+
     local function createPlayerCard(pl)
-        local card = vgui.Create('Button', sp)
+        local card = vgui.Create('Button', listPanel)
         card:Dock(TOP)
-        card:DockMargin(0, 0, 0, 8)
+        card:DockMargin(0, 0, 0, CARD_GAP)
         card:SetTall(CARD_HEIGHT)
         card:SetText('')
         card._hoverLerp = 0
 
-        local teamColor = IsValid(pl) and team.GetColor(pl:Team()) or Mantle.color.status_disconnect
-        card._teamColor = teamColor
+        card._userID = pl:UserID()
 
         card.DoClick = function()
             if IsValid(pl) then
@@ -143,22 +146,38 @@ function Mantle.ui.player_selector(onSelect, filterFn)
             avatar:SetSteamID(pl:SteamID64(), 64)
         end
 
-        table.insert(cards, card)
         return card
     end
 
     local function rebuild()
-        for _, card in ipairs(cards) do
-            card:Remove()
-        end
-        cards = {}
         local query = utf8.lower(search:GetValue())
-        local list = getPlayerList(query)
+        local list, matches = getPlayerList(query)
         shownCount = #list
 
-        for _, pl in ipairs(list) do
-            createPlayerCard(pl)
+        for pl, card in pairs(cards) do
+            if !IsValid(pl) or card._userID != pl:UserID() then
+                card:Remove()
+                cards[pl] = nil
+            elseif !matches[pl] and card:IsVisible() then
+                card._hoverLerp = 0
+                card:SetVisible(false)
+            end
         end
+
+        for index, pl in ipairs(list) do
+            local card = cards[pl]
+            if !card then
+                card = createPlayerCard(pl)
+                cards[pl] = card
+            end
+
+            card._teamColor = team.GetColor(pl:Team()) or Mantle.color.status_disconnect
+            if card:GetZPos() != index then card:SetZPos(index) end
+            if !card:IsVisible() then card:SetVisible(true) end
+        end
+
+        listPanel:SetTall(shownCount * (CARD_HEIGHT + CARD_GAP))
+        listPanel:InvalidateLayout()
     end
 
     search.textEntry.OnTextChanged = function()
