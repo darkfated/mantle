@@ -18,11 +18,6 @@ function PANEL:Init()
     self.value = false
 
     self._checked = 0
-
-    self._borderColor = nil
-    self._lastCheckedForBorder = nil
-    self._lastUnchecked = nil
-    self._lastTheme = nil
 end
 
 function PANEL:SetTxt(text)
@@ -92,33 +87,24 @@ function PANEL:Paint(w, h)
     local innerX = BOX_X + (BOX_SIZE - INNER_SIZE) * 0.5
     local innerY = boxY + (BOX_SIZE - INNER_SIZE) * 0.5
 
-    local unchecked = Mantle.color.toggle
-    local theme = Mantle.color.theme
-
-    local border = self._borderColor
-    if !border
-        or self._lastCheckedForBorder != checked
-        or self._lastUnchecked != unchecked
-        or self._lastTheme != theme
-    then
-        border = Mantle.func.LerpColor(checked, unchecked, theme)
-        self._borderColor = border
-        self._lastCheckedForBorder = checked
-        self._lastUnchecked = unchecked
-        self._lastTheme = theme
-    end
-
     RNDX.Rect(BOX_X, boxY, BOX_SIZE, BOX_SIZE)
         :Rad(5)
-        :Color(border)
+        :Color(Mantle.color.toggle)
     :Draw()
 
-    if checked > 0.001 then
-        local fillAlpha = math_floor(255 * checked)
+    if checked > LERP_SNAP then
+        local theme = Mantle.color.theme
+        local alpha = math_floor(theme.a * checked)
+
+        RNDX.Rect(BOX_X, boxY, BOX_SIZE, BOX_SIZE)
+            :Rad(5)
+            :Color(theme.r, theme.g, theme.b, alpha)
+            :Outline(1)
+        :Draw()
 
         RNDX.Rect(innerX, innerY, INNER_SIZE, INNER_SIZE)
             :Rad(3.5)
-            :Color(theme.r, theme.g, theme.b, fillAlpha)
+            :Color(theme.r, theme.g, theme.b, alpha)
         :Draw()
     end
 
