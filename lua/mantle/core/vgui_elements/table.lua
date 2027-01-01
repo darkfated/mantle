@@ -17,6 +17,13 @@ local VBAR_RESERVE = VBAR_WIDTH + VBAR_GAP
 local HEADER_RADIUS = 12
 local ROW_RADIUS = 12
 
+local function normalizeIndex(index, count)
+    index = tonumber(index)
+    if index and index >= 1 and index <= count and index == math_floor(index) then
+        return index
+    end
+end
+
 local function normalizeAlign(align)
     if isstring(align) then
         return ALIGN[string.lower(align)] or TEXT_ALIGN_LEFT
@@ -772,8 +779,8 @@ function PANEL:AddItem(...)
 end
 
 function PANEL:SortByColumn(columnIndex, descending)
-    columnIndex = tonumber(columnIndex)
-    if !columnIndex or columnIndex < 1 or columnIndex > #self.columns then return false end
+    columnIndex = normalizeIndex(columnIndex, #self.columns)
+    if !columnIndex then return false end
 
     local column = self.columns[columnIndex]
     if !column.sortable then return false end
@@ -865,8 +872,8 @@ function PANEL:SortByColumn(columnIndex, descending)
 end
 
 function PANEL:RemoveRow(index)
-    index = tonumber(index)
-    if !index or index < 1 or index > #self.rows or index != math_floor(index) then return false end
+    index = normalizeIndex(index, #self.rows)
+    if !index then return false end
 
     local removed = table.remove(self.rows, index)
     if removed == self._selectedData then
@@ -891,24 +898,24 @@ function PANEL:RemoveItem(rowData)
 end
 
 function PANEL:SetCellValue(rowIndex, columnIndex, value)
-    rowIndex = tonumber(rowIndex)
-    columnIndex = tonumber(columnIndex)
-
+    rowIndex = normalizeIndex(rowIndex, #self.rows)
+    columnIndex = normalizeIndex(columnIndex, #self.columns)
     if !rowIndex or !columnIndex then return false end
-    if rowIndex < 1 or rowIndex > #self.rows then return false end
-    if !self.columns[columnIndex] then return false end
 
     self.rows[rowIndex][columnIndex] = value
     return true
 end
 
 function PANEL:GetCellValue(rowIndex, columnIndex)
-    local row = self.rows[rowIndex]
-    if !row then return nil end
+    local row = self:GetRow(rowIndex)
+    columnIndex = normalizeIndex(columnIndex, #self.columns)
+    if !row or !columnIndex then return nil end
     return row[columnIndex]
 end
 
 function PANEL:GetRow(index)
+    index = normalizeIndex(index, #self.rows)
+    if !index then return nil end
     return self.rows[index]
 end
 
@@ -932,14 +939,13 @@ function PANEL:GetSelectedRow()
 end
 
 function PANEL:SetSelectedRow(index)
-    index = tonumber(index)
     if index == nil then
-        self.selectedRow = nil
-        self._selectedData = nil
+        self:ClearSelection()
         return true
     end
 
-    if index < 1 or index > #self.rows or index != math_floor(index) then return false end
+    index = normalizeIndex(index, #self.rows)
+    if !index then return false end
 
     self.selectedRow = index
     self._selectedData = self.rows[index]
