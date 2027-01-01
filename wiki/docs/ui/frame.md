@@ -102,6 +102,8 @@ frame:SetAlphaBackground(true)
 
 ## Notification at the bottom of the window
 
+Long notifications wrap to fit the window. Use `\n` to start a new line. If the message is too tall, the last visible line ends with an ellipsis.
+
 ![](/img/docs/ui/frame-3.gif)
 
 ```js

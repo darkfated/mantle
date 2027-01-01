@@ -5,6 +5,8 @@ local mat_close = Material('mantle/close_btn_new.png')
 local HEADER_TALL = 24
 local RAD = 6
 local ACRYLIC_TTL = 0.25
+local NOTIFY_FONT = 'Fated.20'
+local NOTIFY_MARGIN = 16
 
 local function buildAcrylic(alphaBg)
     return {
@@ -149,16 +151,49 @@ function PANEL:Notify(text, duration, col)
     if IsValid(self.messagePanel) then self.messagePanel:Remove() end
     duration = duration or 2
 
-    surface.SetFont('Fated.20')
-    local tw, th = surface.GetTextSize(text)
+    text = tostring(text or '')
 
     local mp = vgui.Create('Panel', self)
-    mp:SetSize(tw + 16, th + 8)
     mp:SetMouseInputEnabled(false)
     mp:SetAlpha(0)
-    mp:SetPos((self:GetWide() - mp:GetWide()) * 0.5, self:GetTall() + mp:GetTall())
 
-    local endY = self:GetTall() - mp:GetTall() - 16
+    local lines, lineH, frameW, frameH
+    local progress = 0
+
+    local function position()
+        local height = mp:GetTall()
+        local endY = math.max(0, frameH - height - NOTIFY_MARGIN)
+        mp:SetPos((frameW - mp:GetWide()) * 0.5, Lerp(progress, frameH + height, endY))
+    end
+
+    mp.Think = function()
+        local w, h = self:GetSize()
+        if w == frameW and h == frameH then return end
+        frameW, frameH = w, h
+
+        surface.SetFont(NOTIFY_FONT)
+        local _, fontH = surface.GetTextSize('Ay')
+        lineH = math.max(1, fontH)
+        local margin = math.min(NOTIFY_MARGIN, math.floor(w * 0.1))
+        local maxWidth = math.max(0, w - margin * 2 - 16)
+        local header = self.lite and 0 or HEADER_TALL
+        local maxLines = math.max(1, math.floor((h - header - NOTIFY_MARGIN * 2 - 8) / lineH))
+        local width = surface.GetTextSize(text)
+        if width <= maxWidth and !text:find('[\r\n]') then
+            lines = {text}
+        else
+            lines = Mantle.func._wrapText(text, maxWidth, maxLines, surface.GetTextSize)
+            width = 0
+            for _, line in ipairs(lines) do
+                local lineW = surface.GetTextSize(line)
+                width = math.max(width, lineW)
+            end
+        end
+
+        mp:SetSize(math.min(w, width + 16), math.min(h, #lines * lineH + 8))
+        position()
+    end
+    mp:Think()
 
     mp.Paint = function(_, w, h)
         RNDX.Rect(0, 0, w, h)
@@ -174,10 +209,18 @@ function PANEL:Notify(text, duration, col)
             :Color(Mantle.color.notify_outline)
             :Outline(1)
         :Draw()
-        draw.SimpleText(text, 'Fated.20', w * 0.5, h * 0.5 - 1, Mantle.color.text, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
+        local y = (h - (#lines - 1) * lineH) * 0.5 - 1
+        for _, line in ipairs(lines) do
+            draw.SimpleText(line, NOTIFY_FONT, w * 0.5, y, Mantle.color.text, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
+            y = y + lineH
+        end
     end
 
-    mp:MoveTo(mp.x, endY, 0.3, 0, 0.7)
+    local move = mp:NewAnimation(0.3, 0, 0.7)
+    move.Think = function(_, _, fraction)
+        progress = fraction
+        position()
+    end
     mp:AlphaTo(255, 0.3, 0, function()
         timer.Simple(duration, function()
             if !IsValid(mp) then return end

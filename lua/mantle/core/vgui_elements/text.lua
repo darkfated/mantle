@@ -59,7 +59,7 @@ local function wrapParagraph(paragraph, maxw, measureText, lines)
     end
 end
 
-local function wrapAndEllipsize(text, maxw, maxLines, measureText)
+function Mantle.func._wrapText(text, maxw, maxLines, measureText)
     if maxw <= 0 or maxLines <= 0 then
         return { '' }
     end
@@ -245,7 +245,7 @@ function PANEL:_rebuild(w, h)
     self._horizontalPadding = horizontalPadding
     self._verticalPadding = verticalPadding
     self._innerHeight = innerHeight
-    self._lines = wrapAndEllipsize(self.text, availWidth, maxLines, measureText)
+    self._lines = Mantle.func._wrapText(self.text, availWidth, maxLines, measureText)
 end
 
 function PANEL:PerformLayout(w, h)
