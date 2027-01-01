@@ -39,6 +39,24 @@ local function textValue(value)
     return tostring(value)
 end
 
+local function fitCell(cache, value, font, width)
+    if cache.value != value or cache.font != font or cache.width != width then
+        cache.value = value
+        cache.font = font
+        cache.width = width
+        local line = value:gsub('[\r\n\t]+', ' ')
+        cache.label = Mantle.func.fitText(line, font, width)
+    end
+    return cache.label
+end
+
+local function updateTooltip(panel, text)
+    if panel._cellTooltip == text then return end
+    panel._cellTooltip = text
+    panel:SetTooltip(text)
+    if panel:IsHovered() then ChangeTooltip(panel) end
+end
+
 function PANEL:Init()
     self.BaseClass.Init(self)
 
@@ -393,6 +411,7 @@ function PANEL:_assignRow(row, index)
 
     if row._visible != visible then
         row._visible = visible
+        if !visible then updateTooltip(row, nil) end
         row:SetVisible(visible)
     end
 
@@ -596,17 +615,21 @@ function PANEL:CreateHeader()
         local columnIndex = index
         local button = vgui.Create('Button', self.header)
         button:SetText('')
-        button:SetMouseInputEnabled(column.sortable == true)
+        button:SetMouseInputEnabled(true)
         button:SetKeyboardInputEnabled(false)
 
         button.DoClick = function()
+            if !column.sortable then return end
             self:SortByColumn(columnIndex)
             Mantle.func.sound()
         end
 
-        button.Paint = function(_, w, h)
-            local color = button:IsHovered() and Mantle.color.theme or Mantle.color.text
-            draw.SimpleText(column.name or '', self.font, w * 0.5, h * 0.5, color, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
+        local cache = {}
+        button.Paint = function(s, w, h)
+            local color = column.sortable and s:IsHovered() and Mantle.color.theme or Mantle.color.text
+            local label = fitCell(cache, column.name, self.font, w - 8)
+            updateTooltip(s, label != column.name and column.name or nil)
+            draw.SimpleText(label, self.font, w * 0.5, h * 0.5, color, TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
         end
 
         self._headerButtons[columnIndex] = button
@@ -680,6 +703,7 @@ function PANEL:_createRowPanel(poolIndex)
         end, 'icon16/delete.png')
     end
 
+    local cells = {}
     row.Paint = function(s, w, h)
         local selectedData = self._selectedData
         local selected = selectedData != nil and selectedData == s._data
@@ -699,8 +723,6 @@ function PANEL:_createRowPanel(poolIndex)
 
         if !s._data then return end
 
-        surface.SetFont(self.rowFont)
-
         local starts = self._columnStarts
         local widths = self._columnWidths
         local rowData = s._data
@@ -708,12 +730,23 @@ function PANEL:_createRowPanel(poolIndex)
         local textColor = Mantle.color.text
         local rowFont = self.rowFont
         local halfH = h * 0.5
+        local cursorX = s:IsHovered() and s:CursorPos()
+        local tooltip
 
         for columnIndex, column in ipairs(self.columns) do
             local colX = starts[columnIndex] or 0
             local colW = widths[columnIndex] or 0
             local value = textValue(rowData[columnIndex])
             local align = column.align or TEXT_ALIGN_LEFT
+            local cache = cells[columnIndex]
+            if !cache then
+                cache = {}
+                cells[columnIndex] = cache
+            end
+            local label = fitCell(cache, value, rowFont, colW - padding * 2)
+            if cursorX and cursorX >= colX and cursorX < colX + colW and label != value then
+                tooltip = value
+            end
 
             local x
             if align == TEXT_ALIGN_RIGHT then
@@ -724,8 +757,10 @@ function PANEL:_createRowPanel(poolIndex)
                 x = colX + padding
             end
 
-            draw.SimpleText(value, rowFont, x, halfH, textColor, align, TEXT_ALIGN_CENTER)
+            draw.SimpleText(label, rowFont, x, halfH, textColor, align, TEXT_ALIGN_CENTER)
         end
+
+        updateTooltip(s, tooltip)
     end
 
     self._rowPanels[poolIndex] = row

@@ -194,5 +194,6 @@ print(tbl:GetRowCount()) -- 3
 
 ## Notes
 
+- Hover over a shortened cell or column heading to see its full text. Sorting, copying and row actions use the original values.
 - Right-clicking a row shows a menu with "Copy value" and "Remove row".
 - Clicking a sortable column again flips the sort direction.
