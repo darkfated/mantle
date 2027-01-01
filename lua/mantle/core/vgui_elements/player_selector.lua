@@ -18,16 +18,21 @@ function Mantle.ui.player_selector(onSelect, filterFn)
     local cards = {}
     local shownCount = 0
 
-    local function getPlayerList()
+    local function getPlayerList(query)
         local list = {}
+        local names = {}
         for _, pl in player.Iterator() do
             if IsValid(pl) and (!filterFn or filterFn(pl)) then
-                table.insert(list, pl)
+                local name = utf8.lower(pl:Name())
+                if query == '' or string.find(name, query, 1, true) then
+                    names[pl] = name
+                    table.insert(list, pl)
+                end
             end
         end
 
         table.sort(list, function(a, b)
-            local na, nb = a:Name():lower(), b:Name():lower()
+            local na, nb = names[a], names[b]
             if na == nb then
                 return a:UserID() < b:UserID()
             end
@@ -147,15 +152,12 @@ function Mantle.ui.player_selector(onSelect, filterFn)
             card:Remove()
         end
         cards = {}
-        shownCount = 0
+        local query = utf8.lower(search:GetValue())
+        local list = getPlayerList(query)
+        shownCount = #list
 
-        local query = string.lower(search:GetValue())
-        for _, pl in ipairs(getPlayerList()) do
-            local name = pl:Name():lower()
-            if query == '' or string.find(name, query, 1, true) then
-                createPlayerCard(pl)
-                shownCount = shownCount + 1
-            end
+        for _, pl in ipairs(list) do
+            createPlayerCard(pl)
         end
 
         sp:SetScroll(0)

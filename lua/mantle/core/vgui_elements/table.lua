@@ -827,7 +827,7 @@ function PANEL:SortByColumn(columnIndex, descending)
             item.key = tonumber(value)
         else
             item.kind = 2
-            item.key = string.lower(tostring(value))
+            item.key = utf8.lower(tostring(value))
         end
     end
 
